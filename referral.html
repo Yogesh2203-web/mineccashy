@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Invite Friends – Indian Rupees Miner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet"
+ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="referral.css">
+
+<link rel="stylesheet" href="navbar.css">
+
+</head>
+
+<body>
+
+<header class="app-header">
+  <h1><i class="fa-solid fa-fire"></i> Mine Cashy </h1>
+</header>
+
+<section class="page-title">
+  <h2><i class="fa-solid fa-user-group"></i> Invite Friends</h2>
+  <p>Share your referral code and earn rewards!</p>
+</section>
+
+<main class="container">
+
+  <!-- REFERRAL CODE -->
+  <div class="card">
+    <div class="card-title">
+      <i class="fa-solid fa-qrcode"></i>
+      <span>Your Unique Referral Code</span>
+    </div>
+
+    <div class="code-box">
+      <span id="refCode">Cash 123</span>
+      <i class="fa-solid fa-copy"></i>
+    </div>
+  </div>
+
+  <!-- REFERRAL LINK -->
+  <div class="card">
+    <div class="card-title">
+      <i class="fa-solid fa-link"></i>
+      <span>Your Referral Link</span>
+    </div>
+
+    <div class="link-box">
+      https://t.me/indianminingbot?start=Cash 123
+    </div>
+
+    <button class="telegram-btn" onclick="shareTelegram()">
+  <i class="fa-brands fa-telegram"></i>
+  Share via Telegram
+</button>
+    <button class="whatsapp-btn" onclick="shareWhatsApp()">
+  <i class="fa-brands fa-whatsapp"></i>
+  Share via WhatsApp
+</button>
+
+<button class="copy-btn" onclick="copyLink()">
+  <i class="fa-solid fa-copy"></i>
+  Copy Link
+</button>
+
+  </div>
+
+  <!-- BENEFITS -->
+  <div class="card">
+    <div class="card-title">
+      <i class="fa-solid fa-gift"></i>
+      <span>Referral Benefits</span>
+    </div>
+
+    <div class="benefits">
+      <div class="benefit">
+        <span>For You (coin miner bot)</span>
+        <strong>₹50</strong>
+        <small>Bonus Amount Only</small>
+      </div>
+
+      <div class="benefit">
+        <span>For Your Friend</span>
+        <strong>₹25 + ⚡ 2 GH/s</strong>
+        <small>Joining Bonus</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- REFERRED FRIENDS -->
+  <div class="card">
+    <div class="card-title">
+      <i class="fa-solid fa-users"></i>
+      <span>Your Referred Friends (0)</span>
+      <i class="fa-solid fa-rotate"></i>
+    </div>
+
+    <div class="empty">
+      You haven't referred any friends yet.
+    </div>
+  </div>
+
+</main>
+<div class="bottom-nav" id="bottomNav">
+  <div class="nav-indicator" id="navIndicator"></div>
+
+  <a href="wallet.html" class="nav-link">
+    <i class="fa-solid fa-wallet"></i>
+  </a>
+
+  <a href="referral.html" class="nav-link">
+    <i class="fa-solid fa-user"></i>
+  </a>
+
+  <a href="index.html" class="nav-link">
+    <i class="fa-solid fa-house"></i>
+  </a>
+
+  <a href="settings.html" class="nav-link">
+    <i class="fa-solid fa-gear"></i>
+  </a>
+</div>
+
+<script>
+function getRefLink(){
+  let code = document.getElementById("refCode").textContent;
+  return window.location.origin + "?ref=" + code;
+}
+
+/* =========================
+🔥 TELEGRAM SHARE
+========================= */
+function shareTelegram(){
+
+  const btn = document.querySelector(".telegram-btn");
+
+  btn.classList.add("clicked");
+
+  setTimeout(()=>{
+    btn.classList.remove("clicked");
+  },300);
+
+  let url =
+    "https://t.me/share/url?url=" +
+    encodeURIComponent(getRefLink()) +
+    "&text=" +
+    encodeURIComponent("🔥 Join Mine Cashy & earn daily money!");
+
+  window.open(url, "_blank");
+}
+
+/* =========================
+🔥 WHATSAPP SHARE
+========================= */
+function shareWhatsApp(){
+
+  const btn = document.querySelector(".whatsapp-btn");
+
+  btn.classList.add("clicked");
+
+  setTimeout(()=>{
+    btn.classList.remove("clicked");
+  },300);
+
+  let text =
+    "🔥 Join Mine Cashy & earn daily money!\n\n" +
+    getRefLink();
+
+  let url =
+    "https://wa.me/?text=" + encodeURIComponent(text);
+
+  window.open(url, "_blank");
+}
+
+/* =========================
+🔥 COPY LINK (FIXED)
+========================= */
+function copyLink(){
+
+  const btn = document.querySelector(".copy-btn");
+
+  let link = getRefLink();
+
+  // 🔥 fallback safe copy
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(link);
+  }else{
+    let input = document.createElement("input");
+    input.value = link;
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand("copy");
+    input.remove();
+  }
+
+  btn.classList.add("copied");
+
+  showToast("Link Copied ✅");
+
+  setTimeout(()=>{
+    btn.classList.remove("copied");
+  },1200);
+}
+
+/* =========================
+🔥 TOAST (FIXED)
+========================= */
+function showToast(msg){
+
+  let toast = document.createElement("div");
+  toast.className = "toast";
+  toast.textContent = msg;
+
+  document.body.appendChild(toast);
+
+  setTimeout(()=>{
+    toast.classList.add("show");
+  },50);
+
+  setTimeout(()=>{
+    toast.classList.remove("show");
+    setTimeout(()=>toast.remove(),300);
+  },2000);
+}
+const telegram = localStorage.getItem("telegram");
+
+let code = "USER" + (telegram ? telegram.slice(-4) : "0000");
+
+document.getElementById("refCode").textContent = code;
+
+document.querySelector(".link-box").textContent =
+  window.location.origin + "?ref=" + code;
+</script>
+
+<script src="navbar.js"></script>
+
+</body>
+</html>
